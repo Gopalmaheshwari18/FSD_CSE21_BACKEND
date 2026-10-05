@@ -8,7 +8,7 @@ function App() {
   return (
     <div className="app-container">
       <div className="glass-panel">
-        <h1>Document Library</h1>
+        <h1>Notes Portal App</h1>
         <p>Access and download your files from the server</p>
         
         <div className="file-list">
