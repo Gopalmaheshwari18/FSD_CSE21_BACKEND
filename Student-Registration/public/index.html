@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 25px 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Registration</h2>
+    <form id="registrationForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter student name" required />
+
+      <label for="rollNo">Roll No</label>
+      <input type="text" id="rollNo" name="rollNo" placeholder="Enter roll number" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter email address" required />
+
+      <label for="dept">Department</label>
+      <select id="dept" name="dept" required>
+        <option value="">-- Select Department --</option>
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+        <option value="ECE">ECE</option>
+        <option value="EEE">EEE</option>
+        <option value="ME">ME</option>
+        <option value="CE">CE</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div id="statusMessage" class="message"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const statusMessage = document.getElementById('statusMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusMessage.textContent = '';
+      statusMessage.className = 'message';
+
+      const studentData = {
+        name: document.getElementById('name').value.trim(),
+        rollNo: document.getElementById('rollNo').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        dept: document.getElementById('dept').value,
+      };
+
+      try {
+        const response = await fetch('/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(studentData),
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          statusMessage.textContent = result.message;
+          statusMessage.classList.add('success');
+          form.reset();
+        } else {
+          statusMessage.textContent = result.message || 'Error saving data.';
+          statusMessage.classList.add('error');
+        }
+      } catch (error) {
+        statusMessage.textContent = 'Could not connect to server.';
+        statusMessage.classList.add('error');
+      }
+    });
+  </script>
+</body>
+</html>
